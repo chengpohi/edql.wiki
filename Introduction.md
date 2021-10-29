@@ -1,26 +1,18 @@
-EDQL: Elasticsearch Data Query Language, it's fully compatible Kibana Dev Tools query syntax, can run on intellij directly and visualize data result as table mode, since JSON is noise, and it's hard to view directly. 
-
-also exploring a better way to plot aggs result, for now it's supporting plotting date histogram, more chart type is coming. 
-
-We can always find examples on: https://github.com/chengpohi/edql or https://plugins.jetbrains.com/plugin/16364-edql-elasticsearch-data-query-language
-
-Features:
-1. **plot aggs** result: line chart, exploring support more chart type !!!
-2. **script language** query from Elasticsearch
-3. **variables bind**, and ide jump support(go to declaration, find usages), variable types: string, boolean, number and json object4. 
-4. **HOST bind**
-5. keyword **autocomplete**
-6. code format enabled
-7. data result **visualization**
-8. **runnable** support(run current request or run whole requests(when cursor on HOST))
-9. **highlight** keyword
-10. **live templates**: tq, ag, avg etc
-11. **transfer/convert JSON request to Java request code**
-
-
+EDQL: Intellij Plugin for Query Elasticsearch, it's fully compatible with Elasticsearch Query DSL syntax.
+It's powerful for management ES documents and visualize views. such as: query result, aggregation result, export result, plot etc.
+Since it works as script language, you can build your own query templates with function, variable, library by using productivity Intellij IDE.
+Core Features:
+1. Query Elasticsearch with Query DSL
+2. Manage query result, including: add, delete, update document
+3. Visualize query result as compact table and table functions
+4. Plot aggregation result: line chart
+5. Download/Export query result by CSV, Raw JSON, Images
+6. Elasticsearch Host bind and Authorization bind
+7. Fully Intellij operations support: go to declaration, find usages, extract, autocomplete, highlight, live templates, folding/unfolding
+8. Intellij Run Configurations: run single request or run multiple requests
+9. Transfer/convert query DSL to Java request code
+10. Shell script syntax: variable, function, iteration, collect, type
 Example:(test.edql)
-
-```
 #elasticsearch host
 HOST http://localhost:9200
 Authorization "Basic xxx"
@@ -31,7 +23,6 @@ local fields = [
   "b",
   "c"
 ]
-
 POST $myindex/_search
 {
   "_source": $fields,
@@ -39,6 +30,3 @@ POST $myindex/_search
     "match_all": {}
   }
 }
-```
-      
-more example can find on: https://github.com/chengpohi/edql
