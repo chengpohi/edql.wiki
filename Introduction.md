@@ -13,6 +13,8 @@ Core Features:
 9. Transfer/convert query DSL to Java request code
 10. Shell script syntax: variable, function, iteration, collect, type
 Example:(test.edql)
+
+```
 #elasticsearch host
 HOST http://localhost:9200
 Authorization "Basic xxx"
@@ -30,3 +32,4 @@ POST $myindex/_search
     "match_all": {}
   }
 }
+```
