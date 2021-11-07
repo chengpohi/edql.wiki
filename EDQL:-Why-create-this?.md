@@ -1,1 +1,1 @@
-EDQL: Why create this?
+Elasticserach Gui Client, quickly response the Elasticsearch new features.
