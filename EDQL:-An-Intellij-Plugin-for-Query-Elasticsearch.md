@@ -33,3 +33,5 @@ POST $myindex/_search
   }
 }
 ```
+
+![](https://plugins.jetbrains.com/files/16364/screenshot_e7610b74-207c-4ba5-b416-50106360252f)
