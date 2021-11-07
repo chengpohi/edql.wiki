@@ -1,4 +1,4 @@
-EDQL: Intellij Plugin for Query Elasticsearch, it's fully compatible with Elasticsearch Query DSL syntax.
+[EDQL](https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/): Intellij Plugin for Query Elasticsearch, it's fully compatible with Elasticsearch Query DSL syntax.
 It's powerful for management ES documents and visualize views. such as: query result, aggregation result, export result, plot etc.
 Since it works as script language, you can build your own query templates with function, variable, library by using productivity Intellij IDE.
 Core Features:
@@ -35,3 +35,5 @@ POST $myindex/_search
 ```
 
 ![](https://plugins.jetbrains.com/files/16364/screenshot_e7610b74-207c-4ba5-b416-50106360252f)
+
+Install Plugin by: https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/
