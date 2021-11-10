@@ -1,4 +1,4 @@
-# 1 Run
+# 1. Run
 **EDQL** script support run request action directly on **Intellij** by click right **Run** icon or use the **Run shortcut**.
 
 ## 1.1 Run Single Request
@@ -7,7 +7,7 @@ We can run single request by click the request right icon directly or when curso
 ## 1.2 Run Multiple Requests
 If EDQL script has multiple request actions, we can run all request actions when cursor not stay on any request action block and use Run shortcut to run whole requests. For multiple request actions, multiple responses will return.
 
-# 2 Live Templates
+# 2. Live Templates
 **EDQL** plugin already defined the common used Live Templates for intelligence, easily and quickly to write the request action or query conditions, so when input the below keyword, the Live Template will automatically expand.
 
 Defined Live Templates:
@@ -46,7 +46,7 @@ POST /_search
 * sort
 * exists
 
-# 3 Highlight
-# 4 Autocomplete
-# 5 Refactor
-# 6 Format
+# 3. Highlight
+# 4. Autocomplete
+# 5. Refactor
+# 6. Format
