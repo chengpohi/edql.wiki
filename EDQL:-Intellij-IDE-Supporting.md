@@ -1,1 +1,5 @@
-EDQL: Intellij IDE Supporting
+# Live Template
+# Highlight
+# Autocomplete
+# Refactor
+# Format
