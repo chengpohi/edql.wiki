@@ -4,10 +4,10 @@
   for supporting: Run, Highlight, Autocomplete, format, fold&unfold...
 
 ** Create a edql file by *Intellij New File*
-   *query.edql*:
+   query.edql
    [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/create-edql-file.png]]
 ** Configure Host
-   **Host for Elasticsearch cluster**, the rest api http endpoint and port, **should point to the master host**, if not
+   *Host for Elasticsearch cluster*, the rest api http endpoint and port, *should point to the master host*, if not
    there will query the old data from slave host, since master still not sync data to slave
 
    #+begin_src text
