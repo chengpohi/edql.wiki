@@ -16,7 +16,7 @@
    Defined Live Templates:
 
    - search
-     #+begin_src json
+     #+begin_src edql
         POST /_search
         {
         }

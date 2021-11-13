@@ -16,7 +16,7 @@ Core Features:
 Example:(test.edql)
 
 
-#+begin_src json
+#+begin_src edql
   #elasticsearch host
   HOST http://localhost:9200
   Authorization "Basic xxx"
