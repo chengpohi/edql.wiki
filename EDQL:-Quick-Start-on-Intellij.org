@@ -1,6 +1,5 @@
-## Quick start with EDQL Intellj Plugin
-
-**EDQL** is same with normal Programming Language, like shell scripts, rest apis, EDQL script file suffix with **.edql**, example: **query.edql**, after installed the EDQL Intellij plugin, the Intellij can auto recognize the edql script file for supporting: Run, Highlight, Autocomplete, format, fold&unfold...
+* Quick start with EDQL Intellj Plugin
+  **EDQL** is same with normal Programming Language, like shell scripts, rest apis, EDQL script file suffix with **.edql**, example: **query.edql**, after installed the EDQL Intellij plugin, the Intellij can auto recognize the edql script file for supporting: Run, Highlight, Autocomplete, format, fold&unfold...
 
 
 1. Create a edql file by **Intellij New File**: **query.edql**
@@ -56,17 +55,17 @@ Query DSL block is same as the offcial Query DSL block: [Query DSL](https://www.
 ```
 POST my-index/_search
 {
-  "query": {
-    "bool": {
-      "must": [
-        {
-          "term": {
-            "title.keyword": "DGS10"
-          }
-        }
-      ]
-    }
-  },
+"query": {
+"bool": {
+"must": [
+{
+"term": {
+"title.keyword": "DGS10"
+}
+}
+]
+}
+},
 }
 ```
 
@@ -80,8 +79,7 @@ After run, we can view the query result in the run result, for query source data
 
 ![Table Result](https://plugins.jetbrains.com/files/16364/749-page/7fb5e888-d1f0-4586-ba75-f92e2d630126)
 
-
-# Full Script:
+* Full Script:
 
 ```
 HOST http://localhost:9200
