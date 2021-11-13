@@ -1,6 +1,9 @@
-[EDQL](https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/): Intellij Plugin for Query Elasticsearch, it's fully compatible with Elasticsearch Query DSL syntax.
+#+STARTUP: inlineimages
+
+[[https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/][EDQL]]: Intellij Plugin for Query Elasticsearch, it's fully compatible with Elasticsearch Query DSL syntax.
 It's powerful for management ES documents and visualize views. such as: query result, aggregation result, export result, plot etc.
 Since it works as script language, you can build your own query templates with function, variable, library by using productivity Intellij IDE.
+
 Core Features:
 1. Query Elasticsearch with Query DSL
 2. Manage query result, including: add, delete, update document
@@ -15,27 +18,29 @@ Core Features:
 Example:(test.edql)
 
 
-```
-#elasticsearch host
-HOST http://localhost:9200
-Authorization "Basic xxx"
-local myindex = "myindex"
-#display fields
-local fields = [
-  "a",
-  "b",
-  "c"
-]
-POST $myindex/_search
-{
-  "_source": $fields,
-  "query": {
-    "match_all": {}
+#+begin_src text
+  #elasticsearch host
+  HOST http://localhost:9200
+  Authorization "Basic xxx"
+  local myindex = "myindex"
+  #display fields
+  local fields = [
+    "a",
+    "b",
+    "c"
+  ]
+  POST $myindex/_search
+  {
+    "_source": $fields,
+    "query": {
+      "match_all": {}
+    }
   }
-}
-```
+
+#+end_src
 
 
-![](https://plugins.jetbrains.com/files/16364/screenshot_e7610b74-207c-4ba5-b416-50106360252f)
+
+[[https://plugins.jetbrains.com/files/16364/screenshot_e7610b74-207c-4ba5-b416-50106360252f]]
 
 Install Plugin by: https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/
