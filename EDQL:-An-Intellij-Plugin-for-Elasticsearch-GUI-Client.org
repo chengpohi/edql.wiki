@@ -39,7 +39,6 @@ Example:(test.edql)
 
 #+end_src
 
-
-[[file:images/tutorial.gif]]
+[[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/tutorial.gif]]
 
 Install Plugin by: [[https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/][Intellij EDQL Plugin]]
