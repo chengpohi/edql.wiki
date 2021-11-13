@@ -3,82 +3,81 @@
   example: *query.edql*, after installed the EDQL Intellij plugin, the Intellij can auto recognize the edql script file
   for supporting: Run, Highlight, Autocomplete, format, fold&unfold...
 
+** Create a edql file by *Intellij New File*
+   *query.edql*:
+   [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/create-edql-file.png]]
+** Configure Host
+   **Host for Elasticsearch cluster**, the rest api http endpoint and port, **should point to the master host**, if not
+   there will query the old data from slave host, since master still not sync data to slave
 
-  1. Create a edql file by *Intellij New File*
-     *query.edql*:
-     [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/create-edql-file.png]]
-  2. Configure Host
-     **Host for Elasticsearch cluster**, the rest api http endpoint and port, **should point to the master host**, if not
-     there will query the old data from slave host, since master still not sync data to slave
+   #+begin_src text
 
-     #+begin_src text
+     HOST http://localhost:9200
 
-       HOST http://localhost:9200
+     #OR
 
-       #OR
-
-       HOST https://xxxx.elastic-cloud.com:9243
+     HOST https://xxxx.elastic-cloud.com:9243
 
      #+end_src
-  3. Configure Authorization
-     If Elasticsearch cluster has configured the authorization(like elastic cloud, bonsaisearch etc), should set the authorization
-     for connecting to Elasticsearch cluster, we configure authorization by 3 ways: Authorization header, Username and Password,
-     ApiSecretId and ApiSecretSecret.
+** Configure Authorization
+   If Elasticsearch cluster has configured the authorization(like elastic cloud, bonsaisearch etc), should set the authorization
+   for connecting to Elasticsearch cluster, we configure authorization by 3 ways: Authorization header, Username and Password,
+   ApiSecretId and ApiSecretSecret.
 
-     #+begin_src text
-       Authorization "Bear abc"
+   #+begin_src text
+     Authorization "Bear abc"
 
-       #OR
+     #OR
 
-       Username "elastic"
-       Password "password"
+     Username "elastic"
+     Password "password"
 
-       #OR
+     #OR
 
-       ApiSecretId ""
-       ApiKeySecret ""
-     #+end_src
-  4. Action for Index
-     When query to Elasticsearch Cluster, need to define the action with index, example: GET, POST, DELETE, PUT, so if want to query myindex:
+     ApiSecretId ""
+     ApiKeySecret ""
+   #+end_src
+** Action for Index
+   When query to Elasticsearch Cluster, need to define the action with index, example: GET, POST, DELETE, PUT, so if want to query myindex:
 
-     #+begin_src text
-       POST my-index/_search
+   #+begin_src text
+     POST my-index/_search
 
-       #OR
+     #OR
 
-       GET my-index/_mapping
+     GET my-index/_mapping
 
-       #OR
+     #OR
 
-       GET _cluster/stats
-     #+end_src
-  5. Query DSL block
-     Query DSL block is same as the offcial Query DSL block: [[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html][QueryDSL]]
+     GET _cluster/stats
+   #+end_src
+** Query DSL block
+   Query DSL block is same as the offcial Query DSL block: [[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html][QueryDSL]]
 
-     #+begin_src text
-       POST my-index/_search
-       {
-         "query": {
-           "bool": {
-             "must": [
-               {
-                 "term": {
-                   "title.keyword": "DGS10"
-                 }
+   #+begin_src json
+     POST my-index/_search
+     {
+       "query": {
+         "bool": {
+           "must": [
+             {
+               "term": {
+                 "title.keyword": "DGS10"
                }
-             ]
-           }
-         },
-       }
+             }
+           ]
+         }
+       },
+     }
      #+end_src
 
-  6. Run this Action
-     After we finish our Query DSL block, we can execute this Query DSL block by click Run or use Intellij Shortcut.
-     [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/run-block.png]]
+** Run this Action
+   After we finish our Query DSL block, we can execute this Query DSL block by click Run or use Intellij Shortcut.
+   [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/run-block.png]]
 
-  7. View Result
-     After run, we can view the query result in the run result, for query source data, it's default has the table view to display the query result.
-     [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/table-result.png]]
+** View Result
+   After run, we can view the query result in the run result, for query source data, it's default has the table view to display the query result.
+   [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/table-result.png]]
 
 
 * Full Script
