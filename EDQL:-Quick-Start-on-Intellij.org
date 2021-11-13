@@ -5,6 +5,7 @@
 
 ** Create a edql file by *Intellij New File*
    query.edql
+
    [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/create-edql-file.png]]
 ** Configure Host
    *Host for Elasticsearch cluster*, the rest api http endpoint and port, *should point to the master host*, if not
@@ -54,7 +55,7 @@
 ** Query DSL block
    Query DSL block is same as the offcial Query DSL block: [[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html][QueryDSL]]
 
-   #+begin_src json
+   #+begin_src text
      POST my-index/_search
      {
        "query": {
@@ -73,7 +74,7 @@
 
 ** Run this Action
    After we finish our Query DSL block, we can execute this Query DSL block by click Run or use Intellij Shortcut.
-   [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/run-block.png]]
+   [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/queryedql.png]]
 
 ** View Result
    After run, we can view the query result in the run result, for query source data, it's default has the table view to display the query result.
