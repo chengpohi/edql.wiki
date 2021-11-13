@@ -1,5 +1,5 @@
 * 1. Run
-  **EDQL** script support run request action directly on **Intellij** by click right **Run** icon or use the **Run shortcut**.
+  *EDQL* script support run request action directly on **Intellij** by click right **Run** icon or use the **Run shortcut**.
 
 ** 1.1 Run Single Request
    We can run single request by click the request right icon directly or when cursor stay on the request action block use the Run shortcut directly. it will only run current request action and return current request action response.
