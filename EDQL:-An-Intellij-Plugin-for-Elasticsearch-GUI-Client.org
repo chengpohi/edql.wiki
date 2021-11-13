@@ -1,5 +1,3 @@
-#+STARTUP: inlineimages
-
 [[https://plugins.jetbrains.com/plugin/16364-elasticsearch-query--edql/][EDQL]]: Intellij Plugin for Query Elasticsearch, it's fully compatible with Elasticsearch Query DSL syntax.
 It's powerful for management ES documents and visualize views. such as: query result, aggregation result, export result, plot etc.
 Since it works as script language, you can build your own query templates with function, variable, library by using productivity Intellij IDE.
@@ -18,7 +16,7 @@ Core Features:
 Example:(test.edql)
 
 
-#+begin_src text
+#+begin_src json
   #elasticsearch host
   HOST http://localhost:9200
   Authorization "Basic xxx"

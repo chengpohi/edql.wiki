@@ -15,12 +15,12 @@
 
    Defined Live Templates:
 
-   1. search
-      #+begin_src text
+   - search
+     #+begin_src json
         POST /_search
         {
         }
-      #+end_src
+     #+end_src
 
 
    - term

@@ -1,97 +1,99 @@
 * Quick start with EDQL Intellj Plugin
-  **EDQL** is same with normal Programming Language, like shell scripts, rest apis, EDQL script file suffix with **.edql**, example: **query.edql**, after installed the EDQL Intellij plugin, the Intellij can auto recognize the edql script file for supporting: Run, Highlight, Autocomplete, format, fold&unfold...
+  *EDQL* is same with normal Programming Language, like shell scripts, rest apis, EDQL script file suffix with *.edql*,
+  example: *query.edql*, after installed the EDQL Intellij plugin, the Intellij can auto recognize the edql script file
+  for supporting: Run, Highlight, Autocomplete, format, fold&unfold...
 
 
-1. Create a edql file by **Intellij New File**: **query.edql**
+  1. Create a edql file by *Intellij New File*
+     *query.edql*:
+     [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/create-edql-file.png]]
+  2. Configure Host
+     **Host for Elasticsearch cluster**, the rest api http endpoint and port, **should point to the master host**, if not
+     there will query the old data from slave host, since master still not sync data to slave
 
-![](https://plugins.jetbrains.com/files/16364/749-page/f5e98cdf-3850-4ac6-9ecc-75242bf443df)
+     #+begin_src text
 
-2. Configure Host
-**Host for Elasticsearch cluster**, the rest api http endpoint and port, **should point to the master host**, if not there will query the old data from slave host, since master still not sync data to slave
+       HOST http://localhost:9200
 
-```
-HOST http://localhost:9200
+       #OR
 
-#OR
+       HOST https://xxxx.elastic-cloud.com:9243
 
-HOST https://xxxx.elastic-cloud.com:9243
-```
+     #+end_src
+  3. Configure Authorization
+     If Elasticsearch cluster has configured the authorization(like elastic cloud, bonsaisearch etc), should set the authorization
+     for connecting to Elasticsearch cluster, we configure authorization by 3 ways: Authorization header, Username and Password,
+     ApiSecretId and ApiSecretSecret.
 
-3. Configure Authorization
-If Elasticsearch cluster has configured the authorization(like elastic cloud, bonsaisearch etc), should set the authorization for connecting to Elasticsearch cluster, we configure authorization by 3 ways: Authorization header, Username and Password, ApiSecretId and ApiSecretSecret.
+     #+begin_src text
+       Authorization "Bear abc"
 
-```
-Authorization "Bear abc"
+       #OR
 
-#OR
+       Username "elastic"
+       Password "password"
 
-Username "elastic"
-Password "password"
+       #OR
 
-#OR
+       ApiSecretId ""
+       ApiKeySecret ""
+     #+end_src
+  4. Action for Index
+     When query to Elasticsearch Cluster, need to define the action with index, example: GET, POST, DELETE, PUT, so if want to query myindex:
 
-ApiSecretId ""
-ApiKeySecret ""
-```
+     #+begin_src text
+       POST my-index/_search
 
-4. Action for Index
-When query to Elasticsearch Cluster, need to define the action with index, example: GET, POST, DELETE, PUT, so if want to query myindex:
+       #OR
 
-```
-POST my-index/_search
+       GET my-index/_mapping
 
-#OR
+       #OR
 
-GET my-index/_mapping
+       GET _cluster/stats
+     #+end_src
+  5. Query DSL block
+     Query DSL block is same as the offcial Query DSL block: [[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html][QueryDSL]]
 
-#OR
+     #+begin_src text
+       POST my-index/_search
+       {
+         "query": {
+           "bool": {
+             "must": [
+               {
+                 "term": {
+                   "title.keyword": "DGS10"
+                 }
+               }
+             ]
+           }
+         },
+       }
+     #+end_src
 
-GET _cluster/stats
-```
+  6. Run this Action
+     After we finish our Query DSL block, we can execute this Query DSL block by click Run or use Intellij Shortcut.
+     [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/run-block.png]]
 
-5. Query DSL block
-Query DSL block is same as the offcial Query DSL block: [Query DSL](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html)
+  7. View Result
+     After run, we can view the query result in the run result, for query source data, it's default has the table view to display the query result.
+     [[https://raw.githubusercontent.com/wiki/chengpohi/edql/images/table-result.png]]
 
-```
-POST my-index/_search
-{
-"query": {
-"bool": {
-"must": [
-{
-"term": {
-"title.keyword": "DGS10"
-}
-}
-]
-}
-},
-}
-```
 
-6. Run this Action
-After we finish our Query DSL block, we can execute this Query DSL block by click Run or use Intellij Shortcut.
+* Full Script
 
-![Run Query DSL](https://plugins.jetbrains.com/files/16364/749-page/91f58cfe-c100-4c17-aee3-24b639552a8b)
+  #+begin_src text
+    HOST http://localhost:9200
+    Authorization "Basic xxx"
 
-7. View Result
-After run, we can view the query result in the run result, for query source data, it's default has the table view to display the query result.
-
-![Table Result](https://plugins.jetbrains.com/files/16364/749-page/7fb5e888-d1f0-4586-ba75-f92e2d630126)
-
-* Full Script:
-
-```
-HOST http://localhost:9200
-Authorization "Basic xxx"
-
-POST myindex/_search
-{
-  "query": {
-    "bool": {
-      "must": [
-      ]
+    POST myindex/_search
+    {
+      "query": {
+        "bool": {
+          "must": [
+          ]
+        }
+      }
     }
-  }
-}
-```
+  #+end_src
