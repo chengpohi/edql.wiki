@@ -281,13 +281,15 @@
      - colon
      - ...
 
-   *TODO*: In next step will try to support semantics hilightling
+  *TODO*: In next step will try to support semantics hilightling
 
 * 4. Autocomplete
   *Autocomplete* include two ways autocomplete for edql:
   1. Keywords autocomplete
+
      Usally include the reservered words and keywords for edql, example: HOST, Authorization, POST, GET, DELETE, PUT, local etc
   2. Live Templates autocomplete
+
      Live Templates is defined for autocomplete the query dsl, example: qbm, qbf, size, terms, term, queryString, search etc
   *TODO*: autocomplete auto integrate with the current dsl, such as remove extra bracket
 * 5. Refactor
