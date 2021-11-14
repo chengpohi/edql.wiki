@@ -23,14 +23,14 @@
       Username "username"
       Password "password"
     #+end_src
-    [[https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/_basic_authentication.html][Basic Authentication]]
+    see more: [[https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/_basic_authentication.html][Basic Authentication]]
 *** ApiKeyId and ApiKeySecret
     If you are using the *Elastic Cloud*, you can use the *ApiKeyId* and *ApiKeySecret* to connect Elastic Cloud by:
     #+begin_src text
       ApiKeyId ""
       ApiKeySecret ""
     #+end_src
-    See more: [[https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/_other_authentication_methods.html#_elasticsearch_api_keys][ApiKeySecret]]
+    see more: [[https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/_other_authentication_methods.html#_elasticsearch_api_keys][ApiKeySecret]]
 ** Timeout
    *Timeout* is used to control the query actions timeout for *Elasticsearch Cluster*, it will apply to every action in current context.
    set *Timeout* by:
