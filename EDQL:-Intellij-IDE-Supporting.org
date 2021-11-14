@@ -9,46 +9,263 @@
    If EDQL script has multiple request actions, we can run all request actions when cursor not stay on any request action
    block and use Run shortcut to run whole requests. For multiple request actions, multiple responses will return.
 
-** 2. Live Templates
+** 1.3 Live Templates
    *EDQL* plugin already defined the common used Live Templates for intelligence, easily and quickly to write the
    request action or query conditions, so when input the below keyword, the Live Template will automatically expand.
 
    Defined Live Templates:
 
    - search
-     #+begin_src edql
-        POST /_search
-        {
-        }
+     #+begin_src text
+       POST $EXPR$/_search
+       {
+         "query": {
+           "bool": {
+             "must": [
+             ]
+           }
+         }
+       }
      #+end_src
-
-
    - term
+     #+begin_src text
+       {
+         "term": {
+           "$EXPR$": "$V$"
+         }
+       },
+     #+end_src
    - clusterHealth
+     #+begin_src text
+       GET _cluster/health
+     #+end_src
    - clusterStats
+     #+begin_src text
+       GET _cluster/stats
+     #+end_src
    - catIndices
+     #+begin_src text
+       GET _cat/indices?v
+     #+end_src
    - catHealth
+     #+begin_src text
+       GET _cat/health?v
+     #+end_src
    - catNodes
+     #+begin_src text
+       GET _cat/nodes?v
+     #+end_src
    - aggs
+     #+begin_src text
+       "aggs": {
+         "$E$": {
+           $P$
+         }
+       }
+     #+end_src
    - term
+     #+begin_src text
+       {
+         "term": {
+           "$EXPR$": "$V$"
+         }
+       },
+     #+end_src
    - terms
+     #+begin_src text
+       {
+         "terms": {
+           "$EXPR$": [$V$]
+         }
+       }
+     #+end_src
    - bool
+     #+begin_src text
+       "bool": {
+         $EXPR$
+       }
+     #+end_src
    - avg
+     #+begin_src text
+       "aggregations": {
+         "$P1$": {
+           "avg": {
+             "field": "$EXPR$"
+          }
+         }
+       }
+     #+end_src
    - count
+     #+begin_src text
+       GET $E$/_count
+     #+end_src
    - from
+     #+begin_src text
+       "from": $EXPR$,
+     #+end_src
    - size
+     #+begin_src text
+       "size": $EXPR$,
+     #+end_src
    - qbm
+     #+begin_src text
+       {
+         "query": {
+           "bool": {
+             "must": [
+               $EXPR$
+             ]
+           }
+         }
+       }
+     #+end_src
+   - qbf
+     #+begin_src text
+       {
+         "query": {
+           "bool": {
+             "filter": [
+               $EXPR$
+             ]
+           }
+         }
+       }
+     #+end_src
    - script
+     #+begin_src text
+       {
+         "script": {
+            "script": "$EXPR$"
+         }
+       },
+     #+end_src
    - range
+     #+begin_src text
+       {
+         "range": {
+          "$EXPR$": {
+           "gt": $E$,
+           "lt": $A$,
+          }
+         }
+       },
+     #+end_src
    - wildcard
+     #+begin_src text
+       {
+         "wildcard": {
+           "$EXPR$": {
+               "value": "*$K$*",
+               "boost": 1.0,
+           }
+         }
+       }
+     #+end_src
    - regexp
+     #+begin_src text
+       {
+         "regexp" : {
+            "$EXPR$" : {
+               "value" : "$V$",
+             }
+         }
+       }
+     #+end_src
    - profile
+     #+begin_src text
+       "profile": true,
+     #+end_src
    - explain
+     #+begin_src text
+       "explain": true,
+     #+end_src
    - mapping
+     #+begin_src text
+       GET $E$/_mapping
+     #+end_src
    - from
+     #+begin_src text
+       "from": $EXPR$,
+     #+end_src
    - field
+     #+begin_src text
+       "field": "$EXPR$"
+     #+end_src
    - sort
+     #+begin_src text
+       "sort": [
+         {
+           "$EXPR$": {
+             "order": "$F1$"
+           }
+         }
+       ]
+     #+end_src
    - exists
+     #+begin_src text
+       "exists": {
+         "field": "$EXPR$"
+       }
+     #+end_src
+   - createIndex
+     #+begin_src text
+       PUT /$EXPR$
+       {
+         "settings": {
+         },
+         "mappings": {
+           "properties": {
+               $A$
+           }
+         }
+       }
+     #+end_src
+   - getNodes
+     #+begin_src text
+       GET /_nodes
+     #+end_src
+   - source
+     #+begin_src text
+       "_source": ["$EXPR$"],
+     #+end_src
+   - tasks
+     #+begin_src text
+       GET /_tasks
+     #+end_src
+   - notEmpty
+     #+begin_src text
+       {
+         "regexp": {
+           "$EXPR$": {
+             "value": ".+",
+           }
+         }
+       }
+     #+end_src
+   - mustNot
+     #+begin_src text
+       "must_not" : [
+         $EXPR$
+       ],
+     #+end_src
+   - must
+     #+begin_src text
+       "must" : [
+         $EXPR$
+       ],
+     #+end_src
+   - filter
+     #+begin_src text
+       "filter" : [
+         $EXPR$
+       ],
+     #+end_src
+   - should
+     #+begin_src text
+       "should" : [
+         $EXPR$
+       ],
+     #+end_src
 
 * 3. Highlight
 * 4. Autocomplete
