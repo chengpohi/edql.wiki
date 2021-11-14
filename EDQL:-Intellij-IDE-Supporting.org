@@ -268,6 +268,29 @@
      #+end_src
 
 * 3. Highlight
+  *Highlight* include two parts for edql, for now it supports:
+  1. highlight for reservered words
+     - HOST
+     - Authorization
+     - local
+     - ...
+  2. highlight for key characters
+     - brackets
+     - number
+     - comment
+     - colon
+     - ...
+
+   *TODO*: In next step will try to support semantics hilightling
+
 * 4. Autocomplete
+  *Autocomplete* include two ways autocomplete for edql:
+  1. Keywords autocomplete
+     Usally include the reservered words and keywords for edql, example: HOST, Authorization, POST, GET, DELETE, PUT, local etc
+  2. Live Templates autocomplete
+     Live Templates is defined for autocomplete the query dsl, example: qbm, qbf, size, terms, term, queryString, search etc
+  *TODO*: autocomplete auto integrate with the current dsl, such as remove extra bracket
 * 5. Refactor
+  *Refactor* is an import way for coding, for now edql supports: rename variable, rename function name
 * 6. Format
+  *Format* support to format *Query DSL* blocks, includes: function, variable, JSON block, array block etc. it's a simple way to make code is clean
