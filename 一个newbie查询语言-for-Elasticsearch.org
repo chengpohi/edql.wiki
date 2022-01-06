@@ -173,8 +173,4 @@
      动, 可动态展示, 目标是能够拥有 Grafana 类似的能力, 但是也能有语言级别的自定义能力.
 
 * 6 最后
-  由于图片不好上传, Jetbrains 家不好分享, 查看图片, 烦请移步: [[https://plugins.jetbrains.com/plugin/16364-edql-elasticsearch-data-query-language/document][EDQL: Elasticsearch Data Query Language]]
-  其实一直以来都想做这个东西, 但总是耐于时间蹉跎, 终于在今年下定决心还是要写出来, 未来时间可能更少了...
-  最后跪求各位大佬赐教指点, 谢谢大家.
-
 
