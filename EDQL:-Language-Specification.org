@@ -31,6 +31,14 @@
       ApiKeySecret ""
     #+end_src
     see more: [[https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/_other_authentication_methods.html#_elasticsearch_api_keys][ApiKeySecret]]
+*** AWS IAM: ApiKeyId, ApiKeySecret and ApiSessionToken
+    If you are using the *AWS Opensearch*, you can use the *AWSRegion* to activate aws credential:
+    #+begin_src text
+      AWSRegion "us-east" # if want to use system env or default aws credential, just only set AWSRegion
+      ApiKeyId ""
+      ApiKeySecret ""
+      ApiSessionToken ""
+    #+end_src
 ** Timeout
    *Timeout* is used to control the query actions timeout for *Elasticsearch Cluster*, it will apply to every action in current context.
    set *Timeout* by:
