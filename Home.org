@@ -1,1 +1,1 @@
-Welcome to the edql wiki! [EDQL wiki](https://edql.gitbook.io/index/)
+Welcome to the edql wiki! [[https://edql.gitbook.io/index/][EDQL wiki]]
